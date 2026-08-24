@@ -44,14 +44,20 @@ const AppLayout = () => {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, []);
 
-  // Show onboarding prompt for first time visit
+  // Show onboarding prompt for first time visit.
+  // The flag is only persisted when the modal is closed, so users who never
+  // finish/close it will see it again next session instead of losing it forever.
   useEffect(() => {
     const hasSeenOnboarding = localStorage.getItem('cartmind_onboarded');
     if (!hasSeenOnboarding && isAuthenticated) {
       setIsOnboardingOpen(true);
-      localStorage.setItem('cartmind_onboarded', 'true');
     }
   }, [isAuthenticated]);
+
+  const handleOnboardingClose = () => {
+    setIsOnboardingOpen(false);
+    localStorage.setItem('cartmind_onboarded', 'true');
+  };
 
   if (loading) {
     return (
@@ -101,7 +107,7 @@ const AppLayout = () => {
 
       {/* Global Modals */}
       <GlobalSearchModal isOpen={isSearchOpen} onClose={() => setIsSearchOpen(false)} />
-      <OnboardingModal isOpen={isOnboardingOpen} onClose={() => setIsOnboardingOpen(false)} />
+      <OnboardingModal isOpen={isOnboardingOpen} onClose={handleOnboardingClose} />
     </div>
   );
 };

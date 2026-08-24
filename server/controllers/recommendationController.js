@@ -3,6 +3,7 @@ const GroceryItem = require('../models/GroceryItem');
 const {
   generateRecommendations,
   getSmartPairings,
+  sortRecommendationsByPriority,
   HEALTHY_ALTERNATIVES_MAP,
 } = require('../services/aiRecommendationService');
 
@@ -14,11 +15,14 @@ const getRecommendations = async (req, res, next) => {
     let recs = await Recommendation.find({
       userId: req.user._id,
       status: 'shown',
-    }).sort({ priority: 1, createdAt: -1 });
+    });
 
     // If no recommendations exist yet, auto-generate them
     if (recs.length === 0) {
       recs = await generateRecommendations(req.user._id);
+    } else {
+      // Sort by explicit priority rank (HIGH -> MEDIUM -> LOW), then newest
+      recs = sortRecommendationsByPriority(recs);
     }
 
     res.json({

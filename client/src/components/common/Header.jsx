@@ -1,11 +1,12 @@
 import React, { useState, useEffect } from 'react';
-import { useNavigate, Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { Search, Bell, Sparkles, Leaf, ShoppingCart } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { notificationApi } from '../../services/notificationApi';
 
 const Header = ({ onOpenSearch }) => {
   const { user } = useAuth();
+  const location = useLocation();
   const [unreadCount, setUnreadCount] = useState(0);
 
   // Time-based greeting
@@ -30,6 +31,23 @@ const Header = ({ onOpenSearch }) => {
 
     fetchNotifications();
   }, []);
+
+  // Refresh the unread badge whenever the user navigates to another page,
+  // so marking notifications read is reflected without a full reload.
+  useEffect(() => {
+    const refreshUnreadCount = async () => {
+      try {
+        const res = await notificationApi.getNotifications();
+        if (res.success) {
+          setUnreadCount(res.unreadCount || 0);
+        }
+      } catch (err) {
+        // Silently handle
+      }
+    };
+
+    refreshUnreadCount();
+  }, [location.pathname]);
 
   return (
     <header className="sticky top-0 z-20 glass-panel border-b border-slate-100/80 px-4 md:px-8 py-3.5 flex items-center justify-between transition-all">

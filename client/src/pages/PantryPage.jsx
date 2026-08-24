@@ -27,6 +27,12 @@ const PantryPage = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingItem, setEditingItem] = useState(null);
 
+  // Keep the active filter pill in sync when the URL query param changes
+  // (e.g. clicking "Expiring Soon" on the Dashboard while already on /pantry)
+  useEffect(() => {
+    setActiveFilter(filterParam);
+  }, [filterParam]);
+
   const fetchPantryItems = async () => {
     try {
       setLoading(true);

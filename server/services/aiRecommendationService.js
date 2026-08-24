@@ -80,6 +80,17 @@ const HEALTHY_ALTERNATIVES_MAP = {
 const NON_VEG_KEYWORDS = ['chicken', 'meat', 'beef', 'pork', 'fish', 'prawns', 'bacon', 'turkey', 'lamb', 'seafood'];
 const NON_VEGAN_KEYWORDS = [...NON_VEG_KEYWORDS, 'milk', 'cheese', 'yogurt', 'butter', 'ghee', 'eggs', 'egg', 'honey'];
 
+// Explicit priority ordering — a plain alphabetical string sort would
+// incorrectly order HIGH < LOW < MEDIUM.
+const PRIORITY_RANK = { HIGH: 0, MEDIUM: 1, LOW: 2 };
+
+const sortRecommendationsByPriority = (recs) =>
+  [...recs].sort(
+    (a, b) =>
+      PRIORITY_RANK[a.priority] - PRIORITY_RANK[b.priority] ||
+      new Date(b.createdAt) - new Date(a.createdAt)
+  );
+
 const isDietaryCompatible = (itemName, dietaryPreference) => {
   const name = itemName.toLowerCase();
   if (dietaryPreference === 'vegetarian') {
@@ -270,10 +281,8 @@ const generateRecommendations = async (userId) => {
     await Recommendation.insertMany(topRecommendations);
   }
 
-  return await Recommendation.find({ userId, status: 'shown' }).sort({
-    priority: 1, // HIGH first
-    createdAt: -1,
-  });
+  const recs = await Recommendation.find({ userId, status: 'shown' });
+  return sortRecommendationsByPriority(recs);
 };
 
 /**
@@ -303,5 +312,6 @@ module.exports = {
   generateRecommendations,
   getSmartPairings,
   isDietaryCompatible,
+  sortRecommendationsByPriority,
   HEALTHY_ALTERNATIVES_MAP,
 };

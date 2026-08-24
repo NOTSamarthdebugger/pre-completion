@@ -27,6 +27,12 @@ const AIPage = () => {
   const [refreshing, setRefreshing] = useState(false);
   const [selectedRecipe, setSelectedRecipe] = useState(null);
 
+  // Keep the active tab in sync when the URL query param changes
+  // (e.g. clicking "Cook with Expiring Items" while already on /ai)
+  useEffect(() => {
+    setActiveTab(initialTab);
+  }, [initialTab]);
+
   const fetchAIData = async () => {
     try {
       setLoading(true);

@@ -13,13 +13,6 @@ const seedUserData = async (req, res, next) => {
     const userId = req.user._id;
     const now = new Date();
 
-    // 1. Clear existing user data
-    await PantryItem.deleteMany({ userId });
-    await GroceryItem.deleteMany({ userId });
-    await Purchase.deleteMany({ userId });
-    await Recommendation.deleteMany({ userId });
-    await Notification.deleteMany({ userId });
-
     // Helper for relative dates
     const addDays = (d) => new Date(now.getTime() + d * 24 * 60 * 60 * 1000);
     const subDays = (d) => new Date(now.getTime() - d * 24 * 60 * 60 * 1000);
@@ -172,8 +165,6 @@ const seedUserData = async (req, res, next) => {
       },
     ];
 
-    await PantryItem.insertMany(samplePantry);
-
     // 3. Sample Grocery List Items
     const sampleGrocery = [
       {
@@ -218,7 +209,7 @@ const seedUserData = async (req, res, next) => {
       {
         userId,
         name: 'Organic Avocados',
-        category: 'Produce',
+        category: 'Fruits',
         quantity: 2,
         unit: 'pieces',
         priority: 'LOW',
@@ -229,8 +220,6 @@ const seedUserData = async (req, res, next) => {
         note: 'Healthy fats for salad & toast',
       },
     ];
-
-    await GroceryItem.insertMany(sampleGrocery);
 
     // 4. Sample Purchases for current and last month (Spending analytics)
     const samplePurchases = [
@@ -248,8 +237,6 @@ const seedUserData = async (req, res, next) => {
       { userId, itemName: 'Last Month Snacks', category: 'Snacks', price: 520, quantity: 2, unit: 'packets', purchaseDate: subDays(45), icon: '🍪' },
       { userId, itemName: 'Last Month Grains', category: 'Grains', price: 650, quantity: 3, unit: 'kg', purchaseDate: subDays(48), icon: '🌾' },
     ];
-
-    await Purchase.insertMany(samplePurchases);
 
     // 5. Sample Notifications
     const sampleNotifications = [
@@ -291,9 +278,28 @@ const seedUserData = async (req, res, next) => {
       },
     ];
 
+    // 6. Validate every sample document BEFORE clearing existing data, so a
+    //    schema mismatch can never wipe the user's real data.
+    await Promise.all([
+      ...samplePantry.map((d) => new PantryItem(d).validate()),
+      ...sampleGrocery.map((d) => new GroceryItem(d).validate()),
+      ...samplePurchases.map((d) => new Purchase(d).validate()),
+      ...sampleNotifications.map((d) => new Notification(d).validate()),
+    ]);
+
+    // 7. Clear existing user data only after all samples are valid
+    await PantryItem.deleteMany({ userId });
+    await GroceryItem.deleteMany({ userId });
+    await Purchase.deleteMany({ userId });
+    await Recommendation.deleteMany({ userId });
+    await Notification.deleteMany({ userId });
+
+    // 8. Insert demo data & generate fresh AI recommendations
+    await PantryItem.insertMany(samplePantry);
+    await GroceryItem.insertMany(sampleGrocery);
+    await Purchase.insertMany(samplePurchases);
     await Notification.insertMany(sampleNotifications);
 
-    // 6. Generate AI recommendations
     const recs = await generateRecommendations(userId);
 
     res.json({
