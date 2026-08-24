@@ -1,5 +1,5 @@
 import React from 'react';
-import { Lightbulb, AlertTriangle, CheckCircle2, TrendingUp, Sparkles } from 'lucide-react';
+import { AlertTriangle, CheckCircle2, Sparkles } from 'lucide-react';
 
 const SpendingInsightsList = ({ insights = [], recentPurchases = [], currency = '₹' }) => {
   return (

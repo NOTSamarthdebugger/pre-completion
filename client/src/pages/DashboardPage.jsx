@@ -12,7 +12,7 @@ import { groceryApi } from '../services/groceryApi';
 import { recommendationApi } from '../services/recommendationApi';
 import { spendingApi } from '../services/spendingApi';
 import { useToast } from '../context/ToastContext';
-import { Plus, Sparkles, RefreshCw } from 'lucide-react';
+import { Plus } from 'lucide-react';
 import Button from '../components/common/Button';
 
 const DashboardPage = () => {

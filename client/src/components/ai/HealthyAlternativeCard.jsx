@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Sparkles, ArrowRight, Check, Plus, ShieldCheck, Heart } from 'lucide-react';
+import { ArrowRight, Check, Plus, Heart } from 'lucide-react';
 import { groceryApi } from '../../services/groceryApi';
 import { useToast } from '../../context/ToastContext';
 

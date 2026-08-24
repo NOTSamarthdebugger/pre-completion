@@ -1,5 +1,5 @@
 import React from 'react';
-import { Check, Trash2, Edit2, Sparkles, AlertCircle, ShoppingCart } from 'lucide-react';
+import { Check, Trash2, Edit2, Sparkles, AlertCircle } from 'lucide-react';
 import Badge from '../common/Badge';
 
 const GroceryItemRow = ({ item, onTogglePurchased, onDelete, onEdit }) => {
@@ -99,6 +99,14 @@ const GroceryItemRow = ({ item, onTogglePurchased, onDelete, onEdit }) => {
       {/* Right: Priority & Action Buttons */}
       <div className="flex items-center space-x-2.5 flex-shrink-0 ml-3">
         {getPriorityBadge()}
+
+        <button
+          onClick={() => onEdit(item)}
+          className="p-1.5 text-slate-400 hover:text-emerald-600 hover:bg-emerald-50 rounded-xl transition-colors opacity-80 group-hover:opacity-100"
+          title="Edit item"
+        >
+          <Edit2 className="w-4 h-4" />
+        </button>
 
         <button
           onClick={() => onDelete(item._id)}

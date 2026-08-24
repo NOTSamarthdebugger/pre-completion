@@ -6,7 +6,7 @@ import PantryFormModal from '../components/pantry/PantryFormModal';
 import { pantryApi } from '../services/pantryApi';
 import { groceryApi } from '../services/groceryApi';
 import { useToast } from '../context/ToastContext';
-import { Search, Plus, ArrowUpDown, Filter, Package, AlertTriangle, TrendingDown } from 'lucide-react';
+import { Search, Plus, ArrowUpDown, Package, AlertTriangle, TrendingDown } from 'lucide-react';
 import Button from '../components/common/Button';
 
 const PantryPage = () => {

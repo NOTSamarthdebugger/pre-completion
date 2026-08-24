@@ -6,7 +6,7 @@ import SmartPairingSheet from '../components/grocery/SmartPairingSheet';
 import { groceryApi } from '../services/groceryApi';
 import { recommendationApi } from '../services/recommendationApi';
 import { useToast } from '../context/ToastContext';
-import { ShoppingCart, Plus, CheckCircle2, ArrowRight, Sparkles, Trash2, PackageCheck } from 'lucide-react';
+import { ShoppingCart, Plus, CheckCircle2, PackageCheck } from 'lucide-react';
 import Button from '../components/common/Button';
 
 const GroceryPage = () => {
@@ -15,6 +15,7 @@ const GroceryPage = () => {
   const [groceryData, setGroceryData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
+  const [editingItem, setEditingItem] = useState(null);
 
   // Smart Pairing trigger state
   const [activePairingItem, setActivePairingItem] = useState(null);
@@ -59,8 +60,18 @@ const GroceryPage = () => {
     }
   };
 
-  const handleAddItemSubmit = async (formData) => {
+  // Handles both create (with smart-pairing prompt) and edit submissions
+  const handleGrocerySubmit = async (formData) => {
     try {
+      if (editingItem) {
+        const res = await groceryApi.updateItem(editingItem._id, formData);
+        if (res.success) {
+          addToast(`Updated ${formData.name}!`, 'success');
+          fetchGroceryItems();
+        }
+        return;
+      }
+
       const res = await groceryApi.createItem(formData);
       if (res.success) {
         addToast(`Added ${formData.name} to grocery list!`, 'success');
@@ -134,7 +145,10 @@ const GroceryPage = () => {
 
           <Button
             variant="primary"
-            onClick={() => setIsAddModalOpen(true)}
+            onClick={() => {
+              setEditingItem(null);
+              setIsAddModalOpen(true);
+            }}
             icon={Plus}
             className="flex-1 sm:flex-initial"
           >
@@ -181,6 +195,10 @@ const GroceryPage = () => {
                     key={item._id}
                     item={item}
                     onTogglePurchased={handleTogglePurchased}
+                    onEdit={(itemToEdit) => {
+                      setEditingItem(itemToEdit);
+                      setIsAddModalOpen(true);
+                    }}
                     onDelete={handleDeleteItem}
                   />
                 ))}
@@ -209,6 +227,10 @@ const GroceryPage = () => {
                     key={item._id}
                     item={item}
                     onTogglePurchased={handleTogglePurchased}
+                    onEdit={(itemToEdit) => {
+                      setEditingItem(itemToEdit);
+                      setIsAddModalOpen(true);
+                    }}
                     onDelete={handleDeleteItem}
                   />
                 ))}
@@ -221,11 +243,15 @@ const GroceryPage = () => {
         </div>
       )}
 
-      {/* Add Item Modal */}
+      {/* Add / Edit Item Modal */}
       <AddGroceryModal
         isOpen={isAddModalOpen}
-        onClose={() => setIsAddModalOpen(false)}
-        onSubmit={handleAddItemSubmit}
+        onClose={() => {
+          setIsAddModalOpen(false);
+          setEditingItem(null);
+        }}
+        onSubmit={handleGrocerySubmit}
+        initialData={editingItem}
       />
     </div>
   );

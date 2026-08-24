@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import Modal from '../common/Modal';
 import Button from '../common/Button';
 
@@ -32,19 +32,42 @@ const CATEGORY_ICONS = {
 
 const UNITS = ['pieces', 'kg', 'g', 'liter', 'ml', 'packet', 'box', 'can', 'bunch', 'bottle', 'jar'];
 
-const AddGroceryModal = ({ isOpen, onClose, onSubmit }) => {
-  const [formData, setFormData] = useState({
-    name: '',
-    category: 'Vegetables',
-    quantity: 1,
-    unit: 'pieces',
-    priority: 'MEDIUM',
-    estimatedPrice: 50,
-    icon: '🥬',
-    note: '',
-  });
+const EMPTY_FORM = {
+  name: '',
+  category: 'Vegetables',
+  quantity: 1,
+  unit: 'pieces',
+  priority: 'MEDIUM',
+  estimatedPrice: 50,
+  icon: '🥬',
+  note: '',
+};
+
+// Supports both "add" and "edit" modes (edit when initialData is provided),
+// mirroring the PantryFormModal pattern.
+const AddGroceryModal = ({ isOpen, onClose, onSubmit, initialData }) => {
+  const isEdit = !!initialData;
+
+  const [formData, setFormData] = useState(EMPTY_FORM);
 
   const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    if (initialData) {
+      setFormData({
+        name: initialData.name || '',
+        category: initialData.category || 'Vegetables',
+        quantity: initialData.quantity ?? 1,
+        unit: initialData.unit || 'pieces',
+        priority: initialData.priority || 'MEDIUM',
+        estimatedPrice: initialData.estimatedPrice ?? 50,
+        icon: initialData.icon || '🛒',
+        note: initialData.note || '',
+      });
+    } else {
+      setFormData(EMPTY_FORM);
+    }
+  }, [initialData, isOpen]);
 
   const handleCategoryChange = (cat) => {
     setFormData((prev) => ({
@@ -59,21 +82,17 @@ const AddGroceryModal = ({ isOpen, onClose, onSubmit }) => {
     setLoading(true);
     await onSubmit(formData);
     setLoading(false);
-    setFormData({
-      name: '',
-      category: 'Vegetables',
-      quantity: 1,
-      unit: 'pieces',
-      priority: 'MEDIUM',
-      estimatedPrice: 50,
-      icon: '🥬',
-      note: '',
-    });
+    setFormData(EMPTY_FORM);
     onClose();
   };
 
   return (
-    <Modal isOpen={isOpen} onClose={onClose} title="Add Item to Grocery List" maxWidth="max-w-lg">
+    <Modal
+      isOpen={isOpen}
+      onClose={onClose}
+      title={isEdit ? 'Edit Grocery Item' : 'Add Item to Grocery List'}
+      maxWidth="max-w-lg"
+    >
       <form onSubmit={handleSubmit} className="space-y-4">
         {/* Item Name */}
         <div>
@@ -197,7 +216,7 @@ const AddGroceryModal = ({ isOpen, onClose, onSubmit }) => {
             Cancel
           </Button>
           <Button type="submit" variant="primary" loading={loading}>
-            Add to List
+            {isEdit ? 'Save Changes' : 'Add to List'}
           </Button>
         </div>
       </form>

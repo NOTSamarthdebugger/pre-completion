@@ -2,18 +2,7 @@ import React, { useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
 import { notificationApi } from '../services/notificationApi';
-import {
-  User,
-  Mail,
-  Shield,
-  Leaf,
-  Sparkles,
-  Wallet,
-  Bell,
-  Database,
-  LogOut,
-  Save,
-} from 'lucide-react';
+import { User, Leaf, Bell, Database, LogOut, Save } from 'lucide-react';
 import Button from '../components/common/Button';
 
 const ProfilePage = () => {

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Sparkles, Plus, Check, X, ArrowRight, ShieldCheck, Heart, AlertCircle, ShoppingCart } from 'lucide-react';
+import { Sparkles, Plus, Check, X, Heart, AlertCircle } from 'lucide-react';
 import Badge from '../common/Badge';
 
 const RecommendationCard = ({ recommendation, onAccept, onDismiss }) => {

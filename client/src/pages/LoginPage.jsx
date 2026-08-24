@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
-import { ShoppingCart, Sparkles, ArrowRight, Lock, Mail } from 'lucide-react';
+import { ShoppingCart, Sparkles, Lock, Mail } from 'lucide-react';
 import Button from '../components/common/Button';
 
 const LoginPage = () => {

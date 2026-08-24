@@ -8,7 +8,7 @@ import { recommendationApi } from '../services/recommendationApi';
 import { recipeApi } from '../services/recipeApi';
 import { useToast } from '../context/ToastContext';
 import { useAuth } from '../context/AuthContext';
-import { Sparkles, RefreshCw, Heart, ChefHat, ShoppingBag, ShieldCheck } from 'lucide-react';
+import { Sparkles, RefreshCw, Heart, ChefHat } from 'lucide-react';
 import Button from '../components/common/Button';
 
 const AIPage = () => {

@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import Modal from '../common/Modal';
 import Button from '../common/Button';
-import { ChefHat, Clock, Flame, Users, CheckCircle2, Plus, Check, Sparkles } from 'lucide-react';
+import { Clock, Flame, Users, CheckCircle2, Plus, Check } from 'lucide-react';
 import { recipeApi } from '../../services/recipeApi';
 import { useToast } from '../../context/ToastContext';
 

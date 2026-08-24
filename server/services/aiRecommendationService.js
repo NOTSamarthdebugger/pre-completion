@@ -3,7 +3,7 @@ const PantryItem = require('../models/PantryItem');
 const GroceryItem = require('../models/GroceryItem');
 const Purchase = require('../models/Purchase');
 const Recommendation = require('../models/Recommendation');
-const { getDaysUntilExpiry, getExpiryStatus } = require('../utils/dateUtils');
+const { getDaysUntilExpiry } = require('../utils/dateUtils');
 
 // Smart pairing database
 const PAIRING_DATABASE = {

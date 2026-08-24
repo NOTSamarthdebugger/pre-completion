@@ -35,6 +35,9 @@ export default {
         sans: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
       },
       boxShadow: {
+        // v4-style small shadows used throughout the UI (not in the v3 default scale)
+        '2xs': '0 1px rgb(0 0 0 / 0.05)',
+        'xs': '0 1px 2px 0 rgb(0 0 0 / 0.05)',
         'soft': '0 2px 15px -3px rgba(0, 0, 0, 0.07), 0 10px 20px -2px rgba(0, 0, 0, 0.04)',
         'glow': '0 0 25px -5px rgba(16, 185, 129, 0.3)',
         'ai-glow': '0 0 25px -5px rgba(139, 92, 246, 0.3)',

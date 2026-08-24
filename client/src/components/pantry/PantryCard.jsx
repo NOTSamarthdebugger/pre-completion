@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Plus, Minus, Edit2, Trash2, ShoppingCart, Clock, AlertTriangle, Check } from 'lucide-react';
+import { Plus, Minus, Edit2, Trash2, ShoppingCart, Check } from 'lucide-react';
 import Badge from '../common/Badge';
 
 const PantryCard = ({ item, onAdjustQuantity, onEdit, onDelete, onAddToList }) => {

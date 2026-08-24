@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ChefHat, Clock, Sparkles, Plus, Check, CheckCircle2, AlertTriangle, ArrowRight } from 'lucide-react';
+import { ChefHat, Clock, Plus, Check, CheckCircle2, AlertTriangle, ArrowRight } from 'lucide-react';
 import { recipeApi } from '../../services/recipeApi';
 import { useToast } from '../../context/ToastContext';
 
